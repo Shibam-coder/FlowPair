@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0f0e">
+<meta name="description" content="FlowPair — a private, local-first workbench for paired wind-tunnel tests on student model cars. Separate a real drag reduction from a change in airspeed.">
+<title>FlowPair · Drag evidence bench</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark" aria-hidden="true">≋</span> FlowPair <small>/ drag evidence bench</small></div>
+  <span class="status"><span class="dot" aria-hidden="true"></span> local · no account · offline</span>
+</header>
+
+<main>
+  <!-- 01 · HERO — the wind-tunnel ground -->
+  <section class="hero">
+    <div class="hero-scene" aria-hidden="true">
+      <svg viewBox="0 0 720 540" preserveAspectRatio="xMidYMid slice" role="img">
+        <defs>
+          <pattern id="hgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M36 0H0V36" fill="none" stroke="#16221e" stroke-width="1"/>
+          </pattern>
+          <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#0c1512"/><stop offset="1" stop-color="#070b0a"/>
+          </linearGradient>
+        </defs>
+        <rect width="720" height="540" fill="#070b0a"/>
+        <rect width="720" height="540" fill="url(#hgrid)" opacity=".5"/>
+        <!-- tunnel walls -->
+        <path d="M0 70 C 180 50, 540 50, 720 70" fill="none" stroke="#223029" stroke-width="2"/>
+        <path d="M0 470 C 200 452, 520 452, 720 470" fill="none" stroke="#1a2620" stroke-width="2"/>
+        <rect x="0" y="452" width="720" height="88" fill="url(#floor)"/>
+        <!-- streamlines flowing -->
+        <g>
+          <path class="stream s1" d="M-30 150 C 200 138, 520 162, 750 150"/>
+          <path class="stream s2" d="M-30 205 C 220 195, 500 215, 750 205"/>
+          <path class="stream s3" d="M-30 110 C 180 100, 540 120, 750 110"/>
+          <path class="stream s4" d="M-30 250 C 240 242, 480 262, 750 250"/>
+        </g>
+        <!-- model car -->
+        <g transform="translate(250 348)">
+          <path class="car-fill" d="M2 100 L40 74 Q60 66 84 64 L150 62 Q186 61 206 76 L248 84 Q262 86 264 100 Z"/>
+          <path class="car-glass" d="M86 68 L120 64 Q140 63 156 67 L180 74 Z"/>
+          <circle class="car-wheel" cx="78" cy="104" r="22"/>
+          <circle class="car-wheel" cx="206" cy="104" r="22"/>
+          <circle class="car-hub" cx="78" cy="104" r="8"/>
+          <circle class="car-hub" cx="206" cy="104" r="8"/>
+          <rect x="150" y="70" width="6" height="22" rx="2" fill="#2a3a32"/>
+        </g>
+        <!-- flow arrows -->
+        <g>
+          <path class="arrow" d="M60 132 l26 -9 l0 18 z"/>
+          <path class="arrow" d="M104 168 l26 -9 l0 18 z" opacity=".6"/>
+          <path class="arrow" d="M470 128 l26 -9 l0 18 z"/>
+        </g>
+        <!-- pitot probe -->
+        <g class="probe" transform="translate(440 300)">
+          <path d="M0 0 L-46 0 M0 0 l-6 -5 M0 0 l-6 5"/>
+          <circle class="probe-head" cx="0" cy="0" r="3.5"/>
+        </g>
+        <text class="scene-tag" x="22" y="44">▲ FLOW</text>
+        <text class="scene-tag" x="540" y="44" text-anchor="end">TEST SECTION</text>
+        <text class="scene-tag" x="22" y="524">MODEL · 1:0 SCALE</text>
+      </svg>
+    </div>
+    <div class="hero-text">
+      <span class="eyebrow">experimental aerodynamics · model cars</span>
+      <h1>Less drag,<br>or just <em>less speed?</em></h1>
+      <p class="sub">A paired-run workbench for student wind-tunnel teams. Normalize force for airspeed and density, trace every decision to two measurements, and hand an AI reviewer only the evidence it can actually support.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="load" type="button"><span class="ic">▶</span> Load the speed-trap case</button>
+        <button class="btn btn-ghost" id="upload" type="button">Import your CSV</button>
+        <input type="file" accept=".csv,text/csv" hidden id="file">
+      </div>
+      <div class="hero-readout">
+        <div class="readout-chip sig"><span class="k">force saving</span><span class="v" id="heroRaw">+7.70%</span></div>
+        <div class="readout-chip dat"><span class="k">drag-area saving</span><span class="v" id="heroNorm">−0.15%</span></div>
+        <div class="readout-chip"><span class="k">verdict</span><span class="v" id="heroVerdict" style="font-size:1rem">below target</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · THE BENCH — choose a case, set a target, supply rows -->
+  <section id="bench">
+    <div class="cap"><span class="tick"></span><span>set up the test</span></div>
+    <div class="bench">
+      <div class="cases" role="group" aria-label="Synthetic case study">
+        <select id="sample" class="sr-sample" aria-label="Synthetic case study">
+          <option value="trap">01 · The speed trap</option>
+          <option value="signal">02 · A repeatable change</option>
+          <option value="fault">03 · Four held pairs</option>
+        </select>
+        <button class="case" type="button" data-case="trap" aria-pressed="true">
+          <span class="check" aria-hidden="true"></span><span class="cid">CASE 01</span>
+          <span class="ct">The speed trap</span>
+          <span class="cd">Force looks 7.7% better, but airspeed dropped. The gain vanishes after normalization.</span>
+        </button>
+        <button class="case" type="button" data-case="signal" aria-pressed="false">
+          <span class="check" aria-hidden="true"></span><span class="cid">CASE 02</span>
+          <span class="ct">A repeatable change</span>
+          <span class="cd">Matched sessions with a real design effect. Eight pairs clear the 2% target.</span>
+        </button>
+        <button class="case" type="button" data-case="fault" aria-pressed="false">
+          <span class="check" aria-hidden="true"></span><span class="cid">CASE 03</span>
+          <span class="ct">Four held pairs</span>
+          <span class="cd">A speed mismatch, a changed rig, a missing row and a bad tare. Audit the exclusions.</span>
+        </button>
+      </div>
+      <div class="controls-row">
+        <div class="field target-wrap"><label for="target">Practical target (%)</label><input type="number" id="target" min="0" max="30" step="0.1" value="2"></div>
+        <button class="btn btn-primary" id="load2" type="button">Load case</button>
+        <button class="btn btn-ghost" id="upload2" type="button">Import CSV</button>
+        <input type="file" accept=".csv,text/csv" hidden id="file2">
+      </div>
+      <details class="raw" id="edit">
+        <summary>Inspect or paste the CSV</summary>
+        <div class="raw-body">
+          <p>One row is a steady <b>mean</b> measurement, not an independent time sample. A pair is one base and one changed run on the same rig at matched speed. The header defines SI units; keep it exact.</p>
+          <label class="sr" for="csv">Run CSV</label>
+          <textarea id="csv" rows="6" spellcheck="false" aria-label="Run CSV"></textarea>
+          <div><button class="btn btn-ghost" id="run" type="button">Analyse these rows</button></div>
+        </div>
+      </details>
+      <p class="mode" id="mode" role="status"></p>
+      <p class="err" id="error" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- 03 · THE READOUT — instrument bank -->
+  <section id="results">
+    <div class="cap"><span class="tick"></span><span>the readout</span></div>
+    <div class="verdict-head">
+      <h2 id="verdict">—</h2>
+      <span class="verdict-tag" id="verdictTag">no data</span>
+    </div>
+    <div class="metrics">
+      <article class="metric sig"><label class="mk">raw force saving</label><strong class="mv" id="raw">—</strong><small class="mu">Tare-corrected, no speed normalization</small></article>
+      <article class="metric dat"><label class="mk">drag-area saving</label><strong class="mv" id="norm">—</strong><small class="mu">Median of paired changes</small></article>
+      <article class="metric"><label class="mk">sign-test p</label><strong class="mv" id="p">—</strong><small class="mu">Two-sided exact, vs the target</small></article>
+    </div>
+    <p class="explain" id="explain"></p>
+    <div class="exports">
+      <button class="btn btn-ghost" id="report" type="button">Download evidence brief</button>
+      <button class="btn btn-ghost" id="json" type="button">Export results JSON</button>
+      <span class="verdict-tag" id="pairs">— pairs</span>
+    </div>
+    <div class="ledger-wrap" style="margin-top:1.4rem">
+      <table>
+        <caption>Run ledger · drag area in m² · positive saving = less drag area</caption>
+        <thead><tr><th>pair / rows</th><th>base CdA</th><th>change CdA</th><th>saving</th><th>decision</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 · THE TRAP, VISUALIZED -->
+  <section id="chart">
+    <div class="cap"><span class="tick"></span><span>see the trap</span></div>
+    <p class="lead" style="margin-bottom:1.1rem">Each pair gets two bars. The warm bar is the force-only saving you would quote from a spreadsheet; the cool bar is the drag-area saving after normalizing for airspeed and density. Where the warm bar stands tall and the cool bar sits at zero, the speed — not the design — did the work.</p>
+    <div class="chart-wrap">
+      <div class="chart-legend">
+        <span class="lg-raw"><i></i> force-only saving</span>
+        <span class="lg-cd"><i></i> drag-area saving</span>
+        <span class="lg-tg"><i></i> practical target</span>
+      </div>
+      <div id="chartHost"></div>
+    </div>
+  </section>
+
+  <!-- 05 · AI REVIEW DESK -->
+  <section id="reviewPanel">
+    <div class="cap"><span class="tick"></span><span>AI review desk</span></div>
+    <h2 style="font-size:clamp(22px,3vw,32px);margin-bottom:1.3rem">A second reading, on a rail.</h2>
+    <div class="review">
+      <div class="panel">
+        <span class="who">lab-note triage · runs on this device</span>
+        <h3>Classify a bench note</h3>
+        <p>Pick a pair and enter a short English observation from the bench. A small local classifier suggests what to check — or abstains. A note never changes a measurement or a verdict.</p>
+        <div class="row">
+          <label>Pair <select id="notePair"></select></label>
+          <label class="noteinput" style="flex:1;min-width:min(220px,100%)">Observation <input id="noteInput" maxlength="400" value="The fan speed drifted on the second pass"></label>
+        </div>
+        <button class="btn btn-primary" id="triageBtn" type="button">Classify note</button>
+        <div class="triage-out" id="triageOut" role="status"></div>
+      </div>
+      <div class="panel">
+        <span class="who">optional · external or local model</span>
+        <h3>Ask a model for one next check</h3>
+        <p>Download a prompt for your preferred model. It chooses one allowed action and cites a run. Paste its reply below; the bench rejects any citation the current evidence cannot support and never lets a model rewrite the numbers.</p>
+        <div class="row">
+          <button class="btn btn-ghost" id="getprompt" type="button">Download AI prompt</button>
+          <button class="btn btn-ghost" id="example" type="button">Try an example reply</button>
+        </div>
+        <label for="reply" style="margin-top:.6rem">Review JSON</label>
+        <textarea id="reply" rows="2" spellcheck="false" placeholder='{"id":"repeat","ref":"summary"}' aria-label="Review JSON"></textarea>
+        <div style="margin-top:.6rem"><button class="btn btn-primary" id="check" type="button">Check reply</button></div>
+        <p class="reply-status" id="replyStatus" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · METHOD & LIMITS -->
+  <section>
+    <details class="method">
+      <summary>Method, units and limits</summary>
+      <div class="mbody">
+        <p class="formula">D = F<sub>gross</sub> − F<sub>tare</sub>　·　CdA = 2D / (ρv²)  [m²]　·　saving = 100 × (1 − CdA<sub>change</sub> / CdA<sub>base</sub>)</p>
+        <p>Subtract tare from the mean force, then divide by dynamic pressure (½ρv²) to get drag area CdA. CdA is a drag area in m², <em>not</em> the dimensionless drag coefficient Cd — no frontal area is required. Saving is the paired percentage change. A pair is held if a run is missing or duplicated, the setup IDs differ, net force is below 10⁻⁹ N, or the symmetric relative speed difference exceeds 5%. That 5% gate is a screening policy, not a universal tunnel tolerance.</p>
+        <p>Use separate, independent matched sessions — not successive samples copied out of one run. A direction call against the chosen target needs at least six non-tied pairs, no holds, and a two-sided exact sign-test p ≤ 0.05. Set the target before you see the data. Instrument bias, tunnel blockage, yaw, Reynolds-number equivalence and full-scale behavior need human review. This is a screening tool, not a design certification, and a nonsignificant result is not proof of no difference.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span class="tag">FlowPair · 1.0</span>
+    <span class="meta">Private by design — files stay on this device unless you share them.<br>All shipped data are synthetic. Not physical validation. MIT licensed.</span>
+  </div>
+</footer>
+
+<script src="core.js"></script>
+<script src="triage.js"></script>
+<script src="samples.js"></script>
+<script src="viz.js"></script>
+<script src="ui.js"></script>
+</body></html>

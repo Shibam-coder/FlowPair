@@ -1,0 +1,24 @@
+✔ independent hand calculation: base CdA=0.02 m², candidate=0.018 (4.795742ms)
+✔ equal effect across changes in density (0.766929ms)
+✔ known exact p, including ties excluded and mixed counts (0.269767ms)
+✔ speed-trap naive gate falsely passes; normalized gate does not (1.704069ms)
+✔ synthetic repeatable effect supported (1.065621ms)
+✔ four independent reasons held with specific CSV line references (2.198086ms)
+✔ duplicate not silently filtered and paired row order does not matter (0.587092ms)
+✔ outside domain nonfinite values, blank cells and target rejected (1.575628ms)
+✔ header wrong units, unsupported label, malformed row rejected (0.928743ms)
+✔ bound dataset and tied series (3.068039ms)
+✔ insufficient, equal signs and BOM/CRLF supported (0.891714ms)
+✔ review permits only the applicable exact cited action (3.752904ms)
+✔ local-model transport, valid action + rejected hallucination (2.540609ms)
+Note fixture score: 11 / 12 ; mismatches: [ { s: 'mount angle and fan rpm', expected: null, actual: 'speed' } ]
+✔ fixed authored fixture quality floor: >=10/12; report every mismatch (10.487225ms)
+✔ unknown, negated, blank, and oversized note handling (1.079847ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 378.603181

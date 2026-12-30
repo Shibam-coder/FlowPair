@@ -1,0 +1,14 @@
+[
+ ["the fan setting wandered between passes","speed"],
+ ["the velocity probe showed drift","speed"],
+ ["car had a different yaw angle","setup"],
+ ["the model bracket tilted","setup"],
+ ["baseline offset in the load cell","tare"],
+ ["negative force on the empty fixture","tare"],
+ ["candidate row appears twice","pairing"],
+ ["pair id lost for this trial","pairing"],
+ ["lunch break after the lab",null],
+ ["no change in fan speed",null],
+ ["???",null],
+ ["mount angle and fan rpm",null]
+]

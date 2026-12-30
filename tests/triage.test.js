@@ -1,0 +1,3 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),{triage}=require('../triage.js'),fixtures=require('./notes.json');
+test('fixed authored fixture quality floor: >=10/12; report every mismatch',()=>{const misses=fixtures.filter(([s,k])=>triage(s).kind!==k);console.log('Note fixture score:',fixtures.length-misses.length,'/',fixtures.length,'; mismatches:',misses.map(([s,k])=>({s,expected:k,actual:triage(s).kind})));a.ok(fixtures.length-misses.length>=10)});
+test('unknown, negated, blank, and oversized note handling',()=>{a.equal(triage('typography marmalade').kind,null);a.equal(triage('no run missing').kind,null);a.equal(triage('').kind,null);a.throws(()=>triage('a'.repeat(401)))});

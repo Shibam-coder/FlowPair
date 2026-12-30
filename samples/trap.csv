@@ -1,0 +1,17 @@
+pair,variant,setup,speed_m_s,density_kg_m3,gross_drag_n,tare_n
+P01,base,rigA_zeroYaw,16.00000,1.2000,2.0368000,0.0400
+P01,change,rigA_zeroYaw,15.36000,1.2000,1.8860911,0.0440
+P02,base,rigA_zeroYaw,16.25000,1.2020,2.1158164,0.0400
+P02,change,rigA_zeroYaw,15.60000,1.2020,1.9532463,0.0440
+P03,base,rigA_zeroYaw,16.50000,1.2000,2.1896860,0.0400
+P03,change,rigA_zeroYaw,15.84000,1.2000,2.0310941,0.0440
+P04,base,rigA_zeroYaw,16.75000,1.2020,2.2320348,0.0400
+P04,change,rigA_zeroYaw,16.08000,1.2020,2.0682196,0.0440
+P05,base,rigA_zeroYaw,17.00000,1.2000,2.3080720,0.0400
+P05,change,rigA_zeroYaw,16.32000,1.2000,2.1363454,0.0440
+P06,base,rigA_zeroYaw,17.25000,1.2020,2.3934694,0.0400
+P06,change,rigA_zeroYaw,16.56000,1.2020,2.2172953,0.0440
+P07,base,rigA_zeroYaw,17.50000,1.2000,2.4287500,0.0400
+P07,change,rigA_zeroYaw,16.80000,1.2000,2.2432705,0.0440
+P08,base,rigA_zeroYaw,17.75000,1.2020,2.5167315,0.0400
+P08,change,rigA_zeroYaw,17.04000,1.2020,2.3334034,0.0440
