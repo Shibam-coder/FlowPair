@@ -1,6 +1,13 @@
 # FlowPair
 
 **Less drag, or just less speed?** A private, local-first workbench for paired wind-tunnel tests on student model cars — built for **IRYS Prove & Build, Challenge 02: Open-Source Engineering & Building**.
+## 🚀 Live Demo
+
+[![Launch FlowPair](https://img.shields.io/badge/Live_Demo-Launch_FlowPair-2ea44f?style=for-the-badge&logo=vercel)](YOUR_WEBSITE_URL)
+
+**Experience FlowPair directly in your browser.** No installation, sign-in or API key required.
+
+🔗 **Live Application:** [Open FlowPair](https://aerodynamicsflow.vercel.app/)
 
 FlowPair is a precision **drag-evidence console**. It separates a real design change from a change in airspeed: it normalizes force for airspeed and density, traces every decision to two CSV rows, and hands an AI reviewer only the evidence it can actually support. Pure HTML, CSS and JavaScript — no server, no account, no runtime dependency.
 
